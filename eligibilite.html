@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test d'Éligibilité au Don du Sang</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 text-red-600 font-bold text-xl">
+                <span>🩸</span> <span>DonSang</span>
+            </a>
+            <div class="space-x-6 font-medium">
+                <a href="index.html" class="text-slate-600 hover:text-red-600 transition">Accueil</a>
+                <a href="eligibilite.html" class="text-red-600 border-b-2 border-red-600 pb-1">Puis-je donner ?</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteneur du Formulaire -->
+    <main class="max-w-xl mx-auto px-4 py-12">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">Puis-je donner mon sang ?</h1>
+            <p class="text-sm text-slate-500 mb-6">Faites ce test rapide de 3 questions. Ce test indicatif ne remplace pas l'entretien médical officiel.</p>
+
+            <form id="eligibilityForm" class="space-y-6">
+                <!-- Question 1 : Âge -->
+                <div>
+                    <label for="age" class="block font-semibold text-slate-700 mb-2">Quel est votre âge ?</label>
+                    <input type="number" id="age" required min="1" max="120" placeholder="Ex: 25" 
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                </div>
+
+                <!-- Question 2 : Poids -->
+                <div>
+                    <label for="weight" class="block font-semibold text-slate-700 mb-2">Combien pesez-vous (en kg) ?</label>
+                    <input type="number" id="weight" required min="1" max="300" placeholder="Ex: 65" 
+                           class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                </div>
+
+                <!-- Question 3 : Tatouage / Piercing récent -->
+                <div>
+                    <span class="block font-semibold text-slate-700 mb-2">Avez-vous fait un tatouage ou un piercing durant les 4 derniers mois ?</span>
+                    <div class="flex space-x-6">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="recentTat" value="yes" required class="text-red-600 focus:ring-red-500">
+                            <span>Oui</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="radio" name="recentTat" value="no" class="text-red-600 focus:ring-red-500">
+                            <span>Non</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Bouton de validation -->
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition shadow-md shadow-red-100">
+                    Vérifier mon éligibilité
+                </button>
+            </form>
+
+            <!-- Zone d'affichage du résultat (Masquée par défaut) -->
+            <div id="resultBox" class="mt-8 p-6 rounded-xl hidden">
+                <h3 id="resultTitle" class="font-bold text-lg mb-2"></h3>
+                <p id="resultText" class="text-sm"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Logique JavaScript -->
+    <script>
+        document.getElementById('eligibilityForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Empêche le rechargement de la page
+
+            // Récupération des données du formulaire
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseInt(document.getElementById('weight').value);
+            const recentTat = document.querySelector('input[name="recentTat"]:checked').value;
+
+            // Sélection des éléments de résultat
+            const resultBox = document.getElementById('resultBox');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultText = document.getElementById('resultText');
+
+            // Initialisation des variables de décision
+            let isEligible = true;
+            let reason = "";
+
+            // Logique de vérification des critères d'éligibilité
+            if (age < 18 || age > 70) {
+                isEligible = false;
+                reason = "Vous devez avoir entre 18 et 70 ans pour faire un don de sang.";
+            } else if (weight < 50) {
+                isEligible = false;
+                reason = "Pour votre sécurité, un poids minimum de 50 kg est requis.";
+            } else if (recentTat === "yes") {
+                isEligible = false;
+                reason = "Les tatouages ou piercings récents imposent un délai d'attente de 4 mois avant de pouvoir donner.";
+            }
+
+            // Affichage et stylisation de la boîte de résultat selon la décision
+            resultBox.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'border-green-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200');
+            resultBox.classList.add('border');
+
+            if (isEligible) {
+                resultBox.classList.add('bg-green-50', 'text-green-800', 'border-green-200');
+                resultTitle.textContent = "🎉 Bonne nouvelle ! Vous semblez éligible.";
+                resultText.textContent = "Tous vos feux sont au vert. Vous pouvez vous rapprocher du centre de collecte le plus proche pour planifier votre don.";
+            } else {
+                resultBox.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+                resultTitle.textContent = "⏳ Éligibilité incertaine ou différée";
+                resultText.textContent = reason + " N'hésitez pas à refaire le test dès que votre situation aura évolué.";
+            }
+        });
+    </script>
+</body>
+</html>
