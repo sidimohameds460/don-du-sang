@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Gestion - Donneurs Mauritanie</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2 text-red-600 font-bold text-xl">
+                <span>🩸</span> <span>DonSang Rim</span>
+            </a>
+            <div class="space-x-6 font-medium">
+                <a href="index.html" class="text-slate-600 hover:text-red-600 transition">Accueil</a>
+                <a href="eligibilite.html" class="text-slate-600 hover:text-red-600 transition">Puis-je donner ?</a>
+                <a href="centres.html" class="text-slate-600 hover:text-red-600 transition">Où donner ?</a>
+                <a href="inscription.html" class="text-red-600 border-b-2 border-red-600 pb-1">Enregistrer Donneur</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- COLONNE 1 & 2 : FORMULAIRE D'INSCRIPTION -->
+        <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-fit">
+            <h1 class="text-xl font-bold text-slate-900 mb-4">Nouveau Donneur Volontaire</h1>
+            
+            <form id="donneurForm" class="space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Prénom</label>
+                        <input type="text" id="prenom" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Nom</label>
+                        <input type="text" id="nom" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Âge</label>
+                        <input type="number" id="age" required min="18" max="70" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Groupe Sanguin</label>
+                        <select id="groupe_sanguin" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Wilaya (Région)</label>
+                        <select id="region" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                            <option value="Nouakchott Ouest">Nouakchott Ouest</option>
+                            <option value="Nouakchott Nord">Nouakchott Nord</option>
+                            <option value="Nouakchott Sud">Nouakchott Sud</option>
+                            <option value="Dakhlet Nouadhibou">Dakhlet Nouadhibou</option>
+                            <option value="Assaba">Assaba</option>
+                            <option value="Hodh Ech Chargui">Hodh Ech Chargui</option>
+                            <option value="Hodh El Gharbi">Hodh El Gharbi</option>
+                            <option value="Trarza">Trarza</option>
+                            <option value="Brakna">Brakna</option>
+                            <option value="Gorgol">Gorgol</option>
+                            <option value="Guidimagha">Guidimagha</option>
+                            <option value="Adrar">Adrar</option>
+                            <option value="Tagant">Tagant</option>
+                            <option value="Tiris Zemmour">Tiris Zemmour</option>
+                            <option value="Inchiri">Inchiri</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Moughataa / Quartier</label>
+                        <input type="text" id="quartier" placeholder="Ex: Tevragh Zeina" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Téléphone</label>
+                    <input type="tel" id="telephone" placeholder="Ex: +222 44444444" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Date dernier don</label>
+                        <input type="date" id="date_dernier_don" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Statut</label>
+                        <select id="statut" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-red-500 focus:outline-none">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Indisponible">Indisponible</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 rounded-xl transition text-sm shadow-md shadow-red-100">
+                    Enregistrer dans le JSON
+                </button>
+            </form>
+        </div>
+
+        <!-- COLONNE 3 : TABLEAU D'AFFICHAGE DU JSON LOCAL -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-slate-900">Base de données Locale (JSON)</h2>
+                <button onclick="viderBase()" class="text-xs text-red-500 hover:underline">Tout effacer</button>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100 text-slate-500 font-semibold">
+                            <th class="p-3">ID</th>
+                            <th class="p-3">Identité</th>
+                            <th class="p-3">Sang</th>
+                            <th class="p-3">Région</th>
+                            <th class="p-3">Téléphone</th>
+                            <th class="p-3">Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donneursTableBody">
+                        <!-- Les lignes s'ajouteront ici dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- LOGIQUE JAVASCRIPT ET MODÈLES DE CLASSE -->
+    <script>
+        // Définition de la classe Donneur demandée
+        class Donneur {
+            constructor(id, nom, prenom, age, groupeSanguin, region, quartier, telephone, dateDernierDon, statut) {
+                this.id = id;
+                this.nom = nom;
+                this.prenom = prenom;
+                this.age = parseInt(age);
+                this.groupe_sanguin = groupeSanguin;
+                this.region = region;
+                this.quartier = quartier;
+                this.telephone = telephone;
+                this.date_dernier_don = dateDernierDon || "Aucun";
+                this.statut = statut;
+            }
+        }
+
+        // Fonctions utilitaires JSON LocalStorage
+        function recupererDonneurs() {
+            const data = localStorage.getItem('base_donneurs_rim');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function sauvegarderDonneurs(liste) {
+            localStorage.setItem('base_donneurs_rim', JSON.stringify(liste));
+        }
+
+        // Fonction pour mettre à jour le tableau HTML à l'écran
+        function rafraichirTableau() {
+            const donneurs = recupererDonneurs();
+            const tbody = document.getElementById('donneursTableBody');
+            tbody.innerHTML = ''; // On vide le tableau avant de le recréer
+
+            if(donneurs.length === 0) {
